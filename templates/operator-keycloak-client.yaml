@@ -27,5 +27,11 @@ spec:
     protocol: {{ .Values.operator.keycloak.client.spec.kcConfig.protocol }}
     defaultClientScopes: {{ if .Values.operator.keycloak.client.spec.kcConfig.defaultClientScopes }}{{ .Values.operator.keycloak.client.spec.kcConfig.defaultClientScopes | toYaml | nindent 4 }}{{- end }}  
     optionalClientScopes: {{ if .Values.operator.keycloak.client.spec.kcConfig.optionalClientScopes }}{{ .Values.operator.keycloak.client.spec.kcConfig.optionalClientScopes | toYaml | nindent 4 }}{{- end }}  
+{{- if ne .Values.operator.keycloak.client.spec.kcConfig.defaultClientScopeDefinitions nil }}
+    defaultClientScopeDefinitions:{{ .Values.operator.keycloak.client.spec.kcConfig.defaultClientScopeDefinitions | toYaml | nindent 6 }}
+{{- end }}
+{{- if ne .Values.operator.keycloak.client.spec.kcConfig.optionalClientScopeDefinitions nil }}
+    optionalClientScopeDefinitions:{{ .Values.operator.keycloak.client.spec.kcConfig.optionalClientScopeDefinitions | toYaml | nindent 6 }}
+{{- end }}
     attributes: {{ if .Values.operator.keycloak.client.spec.kcConfig.attributes }}{{ .Values.operator.keycloak.client.spec.kcConfig.attributes | toYaml | nindent 6 }}{{- end }}  
 {{- end }}

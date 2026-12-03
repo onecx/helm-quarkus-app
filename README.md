@@ -22,6 +22,36 @@ dependencies:
 
 - env_secrets - map of env key and value which will be put in the secrets `{{ .Release.Name }}-{{ .Values.name | default .Chart.Name }}-env`
 
+### Keycloak client scopes
+
+Set `operator.keycloak.client.spec.kcConfig.defaultClientScopeDefinitions` or
+`optionalClientScopeDefinitions` to define scopes with protocol mappers:
+
+```yaml
+operator:
+  keycloak:
+    client:
+      enabled: true
+      spec:
+        kcConfig:
+          defaultClientScopes:
+            - profile
+          defaultClientScopeDefinitions:
+            - name: application-context
+              protocolMappers:
+                - name: application
+                  protocolMapper: oidc-hardcoded-claim-mapper
+                  config:
+                    claim.name: application
+                    claim.value: my-application
+                    jsonType.label: String
+                    access.token.claim: "true"
+```
+
+Definitions create missing realm scopes only; existing scopes are reused without
+updating their configuration. Omit a definition list to retain the operator's scope
+defaults; set it to `[]` to override those defaults with an empty list.
+
 ### Database
 
 The password for the database is store in the `{{ .Release.Name }}-{{ .Values.name | default .Chart.Name }}-db-config` secrets.

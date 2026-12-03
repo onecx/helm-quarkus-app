@@ -497,6 +497,9 @@ operator:
           defaultClientScopes: []
           # List of string scopes to be added as optional
           optionalClientScopes: []
+          # Optional lists of scope definitions, including protocol mappers
+          defaultClientScopeDefinitions:
+          optionalClientScopeDefinitions:
           # Map of custom attributes
           attributes:
             #key1: value1

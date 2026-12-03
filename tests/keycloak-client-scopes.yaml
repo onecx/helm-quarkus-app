@@ -1,0 +1,46 @@
+operator:
+  keycloak:
+    client:
+      enabled: true
+      spec:
+        kcConfig:
+          defaultClientScopes:
+            - profile
+          optionalClientScopes:
+            - email
+          defaultClientScopeDefinitions:
+            - name: application-context
+              protocol: openid-connect
+              attributes:
+                include.in.token.scope: "true"
+              protocolMappers:
+                - name: application
+                  protocolMapper: oidc-hardcoded-claim-mapper
+                  config:
+                    claim.name: application
+                    claim.value: example
+                    jsonType.label: String
+                    access.token.claim: "true"
+                - name: organization-id
+                  protocolMapper: oidc-usermodel-attribute-mapper
+                  config:
+                    user.attribute: organizationId
+                    claim.name: organizationId
+                    jsonType.label: String
+                    multivalued: "false"
+                    access.token.claim: "true"
+                - name: realm-roles
+                  protocolMapper: oidc-usermodel-realm-role-mapper
+                  config:
+                    claim.name: realm_access.roles
+                    jsonType.label: String
+                    multivalued: "true"
+                    access.token.claim: "true"
+                - name: application-audience
+                  protocolMapper: oidc-audience-mapper
+                  config:
+                    included.custom.audience: example-api
+                    access.token.claim: "true"
+                    id.token.claim: "false"
+          optionalClientScopeDefinitions:
+            - name: optional-context
